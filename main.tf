@@ -3,34 +3,34 @@ resource "aws_autoscaling_group" "autoscaling_groups" {
 
   max_size                         = each.value.max_size
   min_size                         = each.value.min_size
-  vpc_zone_identifier              = each.value.vpc_zone_identifier
-  termination_policies             = each.value.termination_policies
-  target_group_arns                = each.value.target_group_arns
-  suspended_processes              = each.value.suspended_processes
-  service_linked_role_arn          = each.value.service_linked_role_arn
-  region                           = each.value.region
-  protect_from_scale_in            = each.value.protect_from_scale_in
-  placement_group                  = each.value.placement_group
-  name_prefix                      = each.value.name_prefix
-  name                             = each.value.name
-  min_elb_capacity                 = each.value.min_elb_capacity
-  metrics_granularity              = each.value.metrics_granularity
-  max_instance_lifetime            = each.value.max_instance_lifetime
-  load_balancers                   = each.value.load_balancers
-  launch_configuration             = each.value.launch_configuration
-  ignore_failed_scaling_activities = each.value.ignore_failed_scaling_activities
-  health_check_type                = each.value.health_check_type
-  health_check_grace_period        = each.value.health_check_grace_period
-  force_delete_warm_pool           = each.value.force_delete_warm_pool
-  force_delete                     = each.value.force_delete
-  enabled_metrics                  = each.value.enabled_metrics
-  desired_capacity_type            = each.value.desired_capacity_type
-  desired_capacity                 = each.value.desired_capacity
-  default_instance_warmup          = each.value.default_instance_warmup
-  default_cooldown                 = each.value.default_cooldown
-  context                          = each.value.context
-  capacity_rebalance               = each.value.capacity_rebalance
   availability_zones               = each.value.availability_zones
+  capacity_rebalance               = each.value.capacity_rebalance
+  context                          = each.value.context
+  default_cooldown                 = each.value.default_cooldown
+  default_instance_warmup          = each.value.default_instance_warmup
+  desired_capacity                 = each.value.desired_capacity
+  desired_capacity_type            = each.value.desired_capacity_type
+  enabled_metrics                  = each.value.enabled_metrics
+  force_delete                     = each.value.force_delete
+  force_delete_warm_pool           = each.value.force_delete_warm_pool
+  health_check_grace_period        = each.value.health_check_grace_period
+  health_check_type                = each.value.health_check_type
+  ignore_failed_scaling_activities = each.value.ignore_failed_scaling_activities
+  launch_configuration             = each.value.launch_configuration
+  load_balancers                   = each.value.load_balancers
+  max_instance_lifetime            = each.value.max_instance_lifetime
+  metrics_granularity              = each.value.metrics_granularity
+  min_elb_capacity                 = each.value.min_elb_capacity
+  name                             = each.value.name
+  name_prefix                      = each.value.name_prefix
+  placement_group                  = each.value.placement_group
+  protect_from_scale_in            = each.value.protect_from_scale_in
+  region                           = each.value.region
+  service_linked_role_arn          = each.value.service_linked_role_arn
+  suspended_processes              = each.value.suspended_processes
+  target_group_arns                = each.value.target_group_arns
+  termination_policies             = each.value.termination_policies
+  vpc_zone_identifier              = each.value.vpc_zone_identifier
   wait_for_capacity_timeout        = each.value.wait_for_capacity_timeout
   wait_for_elb_capacity            = each.value.wait_for_elb_capacity
 
@@ -253,6 +253,14 @@ resource "aws_autoscaling_group" "autoscaling_groups" {
       key                 = tag.value.key
       propagate_at_launch = tag.value.propagate_at_launch
       value               = tag.value.value
+    }
+  }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      delete = timeouts.value.delete
+      update = timeouts.value.update
     }
   }
 
